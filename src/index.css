@@ -1,0 +1,312 @@
+@import "tailwindcss";
+
+/* ─── Custom Properties ─────────────────────────────────────── */
+:root {
+  --color-bg-primary:   #0A0A0A;
+  --color-bg-secondary: #111111;
+  --color-bg-card:      #1A1A1A;
+  --color-gold:         #C8A35F;
+  --color-gold-light:   #E8D5A3;
+  --color-gold-dark:    #8B6914;
+  --color-white:        #F5F5F0;
+  --color-gray:         #888888;
+  --color-gray-dark:    #333333;
+  --color-success:      #4CAF50;
+}
+
+/* ─── Base Reset ────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-white);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Typography ────────────────────────────────────────────── */
+h1, h2, .font-playfair {
+  font-family: 'Playfair Display', serif;
+}
+
+h1 { font-size: clamp(2.5rem, 8vw, 6.25rem); font-weight: 700; }
+h2 { font-size: clamp(1.75rem, 4vw, 3.75rem); font-weight: 600; }
+h3 { font-size: clamp(1.25rem, 2vw, 2rem);    font-weight: 600; letter-spacing: 0.05em; }
+
+/* ─── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar             { width: 6px; }
+::-webkit-scrollbar-track       { background: var(--color-bg-primary); }
+::-webkit-scrollbar-thumb       { background: var(--color-gold-dark); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-gold); }
+
+/* ─── Focus Visible ─────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ─── Selection ─────────────────────────────────────────────── */
+::selection {
+  background: rgba(200, 163, 95, 0.3);
+  color: var(--color-white);
+}
+
+/* ─── Gold Button ────────────────────────────────────────────── */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: var(--color-gold);
+  color: #0A0A0A;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.btn-gold:hover {
+  background: var(--color-gold-light);
+  box-shadow: 0 0 30px rgba(200,163,95,0.4);
+  transform: scale(1.02);
+}
+
+/* ─── Gold Outline Button ───────────────────────────────────── */
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: transparent;
+  color: var(--color-gold);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-gold);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.btn-outline:hover {
+  background: var(--color-gold);
+  color: #0A0A0A;
+  box-shadow: 0 0 30px rgba(200,163,95,0.3);
+  transform: scale(1.02);
+}
+
+/* ─── Gold Divider ──────────────────────────────────────────── */
+.gold-divider {
+  width: 80px;
+  height: 2px;
+  background: var(--color-gold);
+  margin: 0 auto;
+}
+
+/* ─── Card ──────────────────────────────────────────────────── */
+.card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-gray-dark);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+.card:hover {
+  border-color: var(--color-gold);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* ─── Placeholder Image ─────────────────────────────────────── */
+.img-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #1a1a1a 100%);
+  color: var(--color-gold);
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-align: center;
+  padding: 16px;
+}
+
+/* ─── Section Padding ───────────────────────────────────────── */
+.section-padding {
+  padding: 120px 0;
+}
+@media (max-width: 768px) {
+  .section-padding { padding: 80px 0; }
+}
+
+/* ─── Container ─────────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+@media (min-width: 640px) {
+  .container { padding: 0 40px; }
+}
+@media (min-width: 1280px) {
+  .container { padding: 0 60px; }
+}
+
+/* ─── Timeline ──────────────────────────────────────────────── */
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, var(--color-gold) 5%, var(--color-gold) 95%, transparent);
+  transform: translateX(-50%);
+}
+@media (max-width: 768px) {
+  .timeline-line {
+    left: 20px;
+    transform: none;
+  }
+}
+
+/* ─── Leaflet map fix ───────────────────────────────────────── */
+.leaflet-container {
+  background: var(--color-bg-card) !important;
+  border-radius: 16px;
+}
+.leaflet-tile { filter: brightness(0.6) saturate(0.7); }
+
+/* ─── Nav link underline ────────────────────────────────────── */
+.nav-link {
+  position: relative;
+  color: var(--color-gray);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  transition: color 0.3s;
+  padding-bottom: 4px;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-gold);
+  transition: width 0.3s ease;
+}
+.nav-link:hover,
+.nav-link.active {
+  color: var(--color-gold);
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* ─── Form Inputs ───────────────────────────────────────────── */
+.form-input {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--color-gray-dark);
+  border-radius: 8px;
+  padding: 16px;
+  color: var(--color-white);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  outline: none;
+}
+.form-input::placeholder { color: var(--color-gray); }
+.form-input:focus {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 10px rgba(200,163,95,0.2);
+}
+
+/* ─── Modal Overlay ─────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(8px);
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* ─── Toast ─────────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-success);
+  color: white;
+  padding: 16px 32px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  z-index: 9999;
+  box-shadow: 0 8px 32px rgba(76,175,80,0.3);
+  max-width: 90vw;
+  text-align: center;
+}
+
+/* ─── Animate pulse dot ─────────────────────────────────────── */
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(200,163,95,0.4); }
+  70%  { box-shadow: 0 0 0 10px rgba(200,163,95,0); }
+  100% { box-shadow: 0 0 0 0 rgba(200,163,95,0); }
+}
+.pulse-dot { animation: pulse-ring 2s ease-out infinite; }
+
+/* ─── Bounce arrow ──────────────────────────────────────────── */
+@keyframes bounce-arrow {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(8px); }
+}
+.bounce-arrow { animation: bounce-arrow 1.5s ease-in-out infinite; }
+
+/* ─── Line clamp ────────────────────────────────────────────── */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ─── Badge ─────────────────────────────────────────────────── */
+.badge-gold {
+  display: inline-block;
+  background: rgba(200,163,95,0.1);
+  color: var(--color-gold);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.03em;
+}
